@@ -1,0 +1,6 @@
+{
+  "name": "検寸CAD — 遠隔試験機 寸法解析・組付動線ツール",
+  "description": "スマホの写真や動画から遠隔地にある試験機の寸法（±0.001mm誤差管理）、チャック機能、はめ込み公差、組付手順、評価機能、動線確保をCADのように直感的に解析・管理するローカル保存型ツール。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

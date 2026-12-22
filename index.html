@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>検寸CAD — 遠隔試験機 寸法解析・組付動線ツール</title>
+    <meta
+      name="description"
+      content="スマホの写真や動画から遠隔地にある試験機の寸法（±0.001mm誤差管理）、チャック機能、組付手順、評価機能、動線確保をCADのように直感的に解析・管理するHTML/CSS/JavaScript単体ツール。"
+    />
+    <meta property="og:title" content="検寸CAD — 遠隔試験機 寸法解析・組付動線ツール" />
+    <meta
+      property="og:description"
+      content="スマホの写真や動画から遠隔地にある試験機の寸法（±0.001mm誤差管理）、チャック機能、組付手順、評価機能、動線確保をCADのように直感的に解析・管理するHTML/CSS/JavaScript単体ツール。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Top Header (3-zone layout) -->
+      <header class="topbar">
+        <a href="#cad" id="brandLink" class="brand">検寸CAD</a>
+        <nav class="topnav" aria-label="画面切替">
+          <button type="button" class="nav-tab is-active" data-tab="cad">画像・計測</button>
+          <button type="button" class="nav-tab" data-tab="procedure">手順・動線</button>
+          <button type="button" class="nav-tab" data-tab="evaluation">評価機能</button>
+          <button type="button" class="nav-tab" data-tab="settings">API設定</button>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" id="btnRunAnalysis" class="btn btn-primary">解析実行</button>
+        </div>
+      </header>
+
+      <!-- Project & File Sub-Toolbar -->
+      <div class="subbar">
+        <div class="subbar-left">
+          <select id="projectSelect" class="select project-select" aria-label="プロジェクト切替"></select>
+          <span id="siteMeta" class="meta-text hide-md"></span>
+        </div>
+        <div class="subbar-right">
+          <button type="button" id="btnCamera" class="btn btn-outline mobile-only">カメラ撮影</button>
+          <button type="button" id="btnOpenMedia" class="btn btn-outline">写真・動画を開く</button>
+          <span id="deleteToolbarWrap" class="inline-actions"></span>
+          <input id="cameraFileInput" type="file" accept="image/*" capture="environment" hidden />
+          <input id="mediaFileInput" type="file" accept="image/*,video/*" hidden />
+          <button type="button" id="btnExportCsv" class="btn btn-outline hide-sm" title="寸法CSV出力">CSV</button>
+          <button type="button" id="btnExportSvg" class="btn btn-outline hide-sm" title="CAD図面SVG出力">SVG</button>
+        </div>
+      </div>
+
+      <!-- Inline Toast Notification -->
+      <div id="toastBar" class="toast" hidden>
+        <span id="toastText"></span>
+        <button type="button" id="toastClose" class="icon-btn" aria-label="閉じる">✕</button>
+      </div>
+
+      <!-- Dynamic View Container -->
+      <main id="mainContent" class="main-area"></main>
+
+      <!-- Mobile Fixed Bottom Navigation Bar -->
+      <nav class="mobile-bottom-nav" aria-label="スマホ用メニュー">
+        <button type="button" class="mobile-tab is-active" data-tab="cad">画像・計測</button>
+        <button type="button" class="mobile-tab" data-tab="procedure">手順・動線</button>
+        <button type="button" class="mobile-tab" data-tab="evaluation">評価機能</button>
+        <button type="button" class="mobile-tab" data-tab="settings">API設定</button>
+      </nav>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
